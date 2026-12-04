@@ -11,7 +11,7 @@
 #
 fill_screen() {
     #clear
-    printf '\n\n'
+    #printf '\n\n'
 
     # shellcheck disable=SC2154
     pane_height=$($TMUX_BIN display-message -p -t "$TMUX_PANE" '#{pane_height}')

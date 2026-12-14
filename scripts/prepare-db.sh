@@ -77,8 +77,6 @@ update_triggers() {
     #  Since a 0 loss is inserted at end of this script, to ensure
     #  all tables have data, add one to compensate for this.
     #
-    ignore_first_items=$(echo "1 + 45 / $cfg_ping_count" | bc)
-    log_it "first checks not stored in loss history: $ignore_first_items"
 
     _ut_sql="
     CREATE TRIGGER IF NOT EXISTS new_loss
@@ -99,7 +97,7 @@ update_triggers() {
         SELECT CASE
             -- If machine was just resuming, and network isn't up yet
             -- This prevents early losses to skew the stats
-            WHEN (SELECT COUNT(*) FROM t_1_min) < $ignore_first_items THEN 0
+            WHEN (SELECT COUNT(*) FROM t_1_min) < 5 THEN 0
             ELSE NEW.loss
         END;
     END;

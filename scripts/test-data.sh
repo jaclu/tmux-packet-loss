@@ -13,18 +13,18 @@
 #
 
 show_help() {
-    echo "Usage: $current_script [--keep] tst_loss [history_loss]
+    echo "Usage: $current_script [--drop] tst_loss [history_loss]
 
 Purpose: checking how statusbar displays various states.
 Suspends monitor process and inserts given data.
-Unless --keep is the first param, DB will be cleared. If keeping data in
+If --drop is the first param, DB will be cleared. If keeping data in
 order to observe falloff, the recommendation is to first run this once
-without keep, in order to start with an empty DB.
+with drop, in order to start with an empty DB.
 
 Sample usages:
     $current_script 33.3      Simulate 33.3% loss with no average loss
     $current_script 33.3 5.4  Simulate 33.3% loss with 5.4% average loss
-    $current_script --keep 10 Append a new 10% loss, keeping the DB"
+    $current_script --drop 10 Append a new 10% loss, droppng the DB"
 
     exit 0
 }
@@ -39,7 +39,7 @@ tst_error() {
 insert_data() {
     [ -z "$percent_loss" ] && error_msg "$current_script:insert_data() - no param"
 
-    $keep_db || {
+    $drop_db && {
         _msg="Clearing DB"
         echo "$_msg"
         log_it "$_msg"
@@ -84,11 +84,11 @@ log_prefix="tst"
 
 [ -z "$1" ] && show_help
 
-if [ "$1" = "--keep" ]; then
-    keep_db=true
+if [ "$1" = "--drop" ]; then
+    drop_db=true
     shift
 else
-    keep_db=false
+    drop_db=false
 fi
 
 percent_loss="$1"
